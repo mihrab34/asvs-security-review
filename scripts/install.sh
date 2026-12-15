@@ -6,7 +6,7 @@
 #   --user     install into your home directory
 set -euo pipefail
 
-SRC="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)/.agents/skills/asvs-security-review"
+SRC="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)/skills/asvs-security-review"
 SCOPE="project"; AGENTS=()
 for a in "$@"; do
   case "$a" in

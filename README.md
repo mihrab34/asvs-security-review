@@ -21,11 +21,12 @@ fresh reviewer agent or session so the reviewer isn't anchored on the author's a
 ## Layout
 
 ```
-.agents/skills/asvs-security-review/   # single source of truth
+skills/asvs-security-review/           # single source of truth
   SKILL.md                             # workflow (short, loaded when triggered)
   references/checklist.md              # per-chapter prompts (loaded on demand)
   references/report-template.md        # report format, severity, verdict rule
-.claude/skills/asvs-security-review    # symlink to the above, for Claude Code
+.agents/skills/asvs-security-review    # symlink to the above (Codex, Copilot, Gemini CLI)
+.claude/skills/asvs-security-review    # symlink to the above (Claude Code)
 templates/AGENTS-snippet.md            # paste into AGENTS.md to make it a gate
 templates/reviewer-prompt.md           # prompt for a fresh reviewer agent
 scripts/install.sh                     # copies the skill into each agent's folder
@@ -44,19 +45,36 @@ scripts/install.sh                     # copies the skill into each agent's fold
 Paths change as these tools evolve. If a skill isn't discovered, check your agent's current
 docs for its skills folder.
 
-## Install
+## Install (no clone needed)
 
-Clone, then run the installer from the root of **your** project:
+**GitHub CLI** (`gh skill`, needs a recent `gh`):
+
+```bash
+# Claude Code, this project
+gh skill install mihrab34/asvs-security-review asvs-security-review --agent claude-code
+# Codex, this project (also shared by Copilot and Gemini CLI)
+gh skill install mihrab34/asvs-security-review asvs-security-review --agent codex
+# GitHub Copilot, for all your projects
+gh skill install mihrab34/asvs-security-review asvs-security-review --agent github-copilot --scope user
+```
+
+`--scope project` is the default (run it inside your git repo); `--scope user` installs into
+your home directory. Pin a release with `asvs-security-review@<tag>` once tags exist.
+See the [`gh skill install` docs](https://cli.github.com/manual/gh_skill_install).
+
+**Manual, no tools:** download the repo as a ZIP from GitHub, then copy the
+`skills/asvs-security-review/` folder into your agent's skills folder (see the table above).
+
+**From a clone:**
 
 ```bash
 git clone https://github.com/mihrab34/asvs-security-review /tmp/asvs-sr
-/tmp/asvs-sr/scripts/install.sh agents claude      # project-level
+/tmp/asvs-sr/scripts/install.sh agents claude         # project-level
 /tmp/asvs-sr/scripts/install.sh --user agents claude  # personal, all projects
 ```
 
 Agent names: `agents` (shared folder for Codex, Copilot, Gemini), `claude`, `copilot`,
-`gemini`, or `all` (= `agents` + `claude`). Or copy
-`.agents/skills/asvs-security-review/` into the right folder by hand.
+`gemini`, or `all` (= `agents` + `claude`).
 
 ## Make it a gate
 
