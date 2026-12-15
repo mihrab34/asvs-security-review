@@ -22,7 +22,7 @@ Project-level (shared with your team via git):
 
 ```bash
 mkdir -p .claude/skills
-git clone https://github.com/<your-user>/asvs-security-review /tmp/asvs-sr
+git clone https://github.com/mihrab34/asvs-security-review /tmp/asvs-sr
 cp -r /tmp/asvs-sr/.claude/skills/asvs-security-review .claude/skills/
 ```
 
