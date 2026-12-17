@@ -18,20 +18,6 @@ fresh reviewer agent or session so the reviewer isn't anchored on the author's a
 - Reports findings with `file:line` evidence, impact, fix and confidence
 - Read-only by default: it reports, it doesn't edit your code
 
-## Layout
-
-```
-skills/asvs-security-review/           # single source of truth
-  SKILL.md                             # workflow (short, loaded when triggered)
-  references/checklist.md              # per-chapter prompts (loaded on demand)
-  references/report-template.md        # report format, severity, verdict rule
-.agents/skills/asvs-security-review    # symlink to the above (Codex, Copilot, Gemini CLI)
-.claude/skills/asvs-security-review    # symlink to the above (Claude Code)
-templates/AGENTS-snippet.md            # paste into AGENTS.md to make it a gate
-templates/reviewer-prompt.md           # prompt for a fresh reviewer agent
-scripts/install.sh                     # copies the skill into each agent's folder
-```
-
 ## Where each agent looks
 
 | Agent | Project path | User path | Status |
